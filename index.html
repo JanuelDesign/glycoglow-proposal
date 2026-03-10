@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glycoglow · Beauty Food inteligente</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Playfair+Display:ital,wght@0,400;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fefaf5;  /* base nude / crema */
+            font-family: 'Inter', sans-serif;
+            color: #3e2e23;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 2rem;
+        }
+
+        /* tipografía elegante */
+        h1, h2, h3 {
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 8vw, 5rem);
+            font-weight: 600;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 70px;
+            height: 3px;
+            background: #c1a15b; /* dorado metálico */
+        }
+
+        .gold {
+            color: #b28b4e;
+            font-weight: 500;
+        }
+
+        .badge {
+            background: rgba(193, 161, 91, 0.12);
+            color: #7e5d36;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            display: inline-block;
+            border: 1px solid rgba(193, 161, 91, 0.3);
+            backdrop-filter: blur(2px);
+        }
+
+        /* botones */
+        .btn-outline {
+            border: 2px solid #b28b4e;
+            background: transparent;
+            padding: 0.9rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            color: #3e2e23;
+            transition: 0.25s;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-outline:hover {
+            background: #b28b4e;
+            color: white;
+        }
+        .btn-full {
+            background: #b28b4e;
+            border: none;
+            padding: 0.9rem 2.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            color: white;
+            transition: 0.25s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 8px 18px -6px rgba(178,139,78,0.4);
+        }
+        .btn-full:hover {
+            background: #8f6e3f;
+            transform: translateY(-3px);
+        }
+
+        /* header */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 300;
+            font-family: 'Playfair Display', serif;
+        }
+        .logo span {
+            font-weight: 600;
+            color: #b28b4e;
+        }
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            color: #4f3f33;
+            font-weight: 500;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            border-bottom-color: #b28b4e;
+        }
+
+        /* HERO con mockup empaque */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+            margin: 2rem 0 5rem 0;
+        }
+        .hero-text {
+            flex: 1 1 350px;
+        }
+        .hero-image {
+            flex: 1 1 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* empaque premium (nude/dorado) – doypack simulado */
+        .pack-mockup {
+            max-width: 380px;
+            width: 100%;
+            background: linear-gradient(145deg, #eedcc7 0%, #f6e9da 100%);
+            border-radius: 30px 30px 20px 20px;
+            padding: 2rem 1.8rem 2.2rem 1.8rem;
+            box-shadow: 0 30px 40px -15px rgba(100, 70, 40, 0.25), 
+                        0 0 0 2px rgba(193,161,91,0.3) inset;
+            border: 1px solid rgba(255,245,225,0.6);
+            position: relative;
+            transition: transform 0.4s ease;
+        }
+        .pack-mockup:hover {
+            transform: scale(1.02);
+        }
+        .pack-gold-accent {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            color: #b28b4e;
+            font-size: 1.5rem;
+            font-weight: 300;
+            opacity: 0.6;
+            letter-spacing: 4px;
+            writing-mode: vertical-rl;
+        }
+        .pack-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px dashed rgba(178,139,78,0.3);
+            padding-bottom: 1.2rem;
+        }
+        .pack-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            line-height: 1;
+        }
+        .pack-title span {
+            display: block;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-top: 5px;
+            color: #5f4c3b;
+        }
+        .pack-glow {
+            background: #b28b4e;
+            color: white;
+            border-radius: 30px;
+            padding: 0.2rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .pack-icons {
+            display: flex;
+            justify-content: space-around;
+            margin: 1.8rem 0;
+        }
+        .icon-item {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #4f3f33;
+        }
+        .icon-item i {
+            color: #b28b4e;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        .pack-footer {
+            background: rgba(178,139,78,0.1);
+            border-radius: 30px;
+            padding: 0.8rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid #e2cfb5;
+        }
+        .stamp {
+            background: #b28b4e;
+            color: white;
+            border-radius: 30px;
+            padding: 0.2rem 0.8rem;
+        }
+
+        /* sección problema — tarjetas */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        .card {
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px -12px rgba(0,0,0,0.1);
+            border: 1px solid #f0e1d2;
+            transition: all 0.2s;
+        }
+        .card:hover {
+            box-shadow: 0 20px 30px -12px #c7aa7a60;
+            border-color: #c7aa7a;
+        }
+        .card i {
+            font-size: 2.4rem;
+            color: #b28b4e;
+            margin-bottom: 1rem;
+        }
+        .pill {
+            background: #3e2e23;
+            color: #fefaf5;
+            font-size: 0.7rem;
+            border-radius: 20px;
+            padding: 0.2rem 1rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        /* tabla diferenciación */
+        .table-compare {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -12px rgba(90, 65, 35, 0.2);
+            margin: 2.5rem 0;
+        }
+        .table-compare th {
+            background: #b28b4e;
+            color: white;
+            font-weight: 600;
+            padding: 1.2rem 1rem;
+            font-size: 1.1rem;
+        }
+        .table-compare td {
+            padding: 1.2rem 1rem;
+            border-bottom: 1px solid #ecdac9;
+        }
+        .table-compare tr:last-child td {
+            border-bottom: none;
+        }
+        .table-compare td:first-child {
+            font-weight: 600;
+            background-color: #fef2e7;
+        }
+
+        /* ritual / modo de uso */
+        .ritual-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin: 3rem 0;
+        }
+        .ritual-step {
+            background: white;
+            border-radius: 50px 50px 30px 30px;
+            padding: 1.8rem 1.8rem 1.8rem 1.8rem;
+            flex: 1 1 200px;
+            border: 1px solid #ebd7c0;
+            box-shadow: 0 10px 18px -14px #9f8b72;
+            position: relative;
+        }
+        .step-number {
+            background: #b28b4e;
+            color: white;
+            border-radius: 60px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        /* hoja de ruta */
+        .roadmap {
+            background: #f4eadb;
+            border-radius: 40px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            border: 1px solid #dac2a6;
+        }
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            justify-content: space-between;
+        }
+        .step-item {
+            flex: 1 1 200px;
+            padding: 1rem;
+            background: white;
+            border-radius: 30px;
+        }
+
+        /* footer / conclusión */
+        .conclusion {
+            background: #3e2e23;
+            color: #fbeee0;
+            padding: 3rem 2rem;
+            border-radius: 50px 50px 0 0;
+            margin-top: 3rem;
+        }
+
+        /* responsive */
+        @media (max-width: 750px) {
+            .navbar {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .nav-links {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo"><span>GLYCO</span>GLOW</div>
+    <div class="nav-links">
+        <a href="#problema">problema</a>
+        <a href="#solucion">solución</a>
+        <a href="#diferenciacion">diferenciación</a>
+        <a href="#ruta">hoja de ruta</a>
+    </div>
+</div>
+
+<main class="container">
+    <!-- HERO con título y mockup -->
+    <div class="hero">
+        <div class="hero-text">
+            <span class="badge">⚡ beauty food · nutricosmética</span>
+            <h1 style="margin: 1.2rem 0 1rem 0;">La primera línea de cacao nutricosmético</h1>
+            <p style="font-size: 1.3rem; max-width: 550px; color: #5e4d3d;">Combinamos el placer del cacao orgánico con probióticos y activos de belleza. Atacamos la inflamación (azúcar y cándida) para un bienestar 360°.</p>
+            <div style="display: flex; gap: 1.2rem; margin-top: 2.5rem; flex-wrap: wrap;">
+                <a href="#ruta" class="btn-full"><i class="fas fa-chart-line" style="margin-right: 8px;"></i> ver hoja de ruta</a>
+                <a href="#mockup-section" class="btn-outline"><i class="fas fa-cube"></i> empaque</a>
+            </div>
+        </div>
+        <div class="hero-image" id="mockup-section">
+            <!-- empaque premium diseño nude + dorado -->
+            <div class="pack-mockup">
+                <div class="pack-gold-accent">✦ ✦ ✦</div>
+                <div class="pack-header">
+                    <div class="pack-title">GLYCOGLOW<span>skin-care chocolate</span></div>
+                    <div class="pack-glow">GLOW</div>
+                </div>
+                <!-- iconos minimalistas -->
+                <div class="pack-icons">
+                    <div class="icon-item"><i class="fas fa-droplet"></i><br>HIALURÓNICO</div>
+                    <div class="icon-item"><i class="fas fa-shield-heart"></i><br>pH BALANCE</div>
+                    <div class="icon-item"><i class="fas fa-ban"></i><br>SUGAR FREE</div>
+                </div>
+                <!-- imagen central: mezcla botánica + ciencia (representada con SVG simple) -->
+                <div style="display: flex; justify-content: center; margin: 0.8rem 0 1.4rem;">
+                    <svg width="160" height="70" viewBox="0 0 160 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="40" cy="35" r="12" stroke="#b28b4e" stroke-width="1.8" fill="none" stroke-dasharray="3 3"/>
+                        <circle cx="80" cy="35" r="12" stroke="#b28b4e" stroke-width="2" fill="none"/>
+                        <path d="M52 35 L68 35" stroke="#b28b4e" stroke-width="2"/>
+                        <path d="M92 35 L108 35" stroke="#b28b4e" stroke-width="2"/>
+                        <circle cx="120" cy="35" r="12" stroke="#b28b4e" stroke-width="1.8" fill="none" stroke-dasharray="2 3"/>
+                        <path d="M27 45 Q40 55 55 48" stroke="#7e5d36" stroke-width="1.5" fill="none"/>
+                        <path d="M130 25 Q142 20 150 30" stroke="#7e5d36" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                <div class="pack-footer">
+                    <span>30 porciones · 450g</span>
+                    <span class="stamp">probióticos vivos</span>
+                </div>
+                <p style="text-align: center; font-size: 0.7rem; letter-spacing: 1px; margin-top: 10px; color: #836e56;">✦ colágeno · hialurónico · ácido caprílico ✦</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROBLEMA (sección 1) -->
+    <section id="problema" style="scroll-margin-top: 40px;">
+        <h2>El problema <span class="gold">· por qué ahora</span></h2>
+        <div class="grid-3">
+            <div class="card">
+                <i class="fas fa-candy-cane"></i>
+                <div class="pill">mercado saturado</div>
+                <h3>Endulzantes inflamatorios</h3>
+                <p>Chocolates "saludables" con Maltitol (alto IG, gases) no aptos para resistencia a insulina.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-puzzle-piece"></i>
+                <div class="pill">desconexión beauty-food</div>
+                <h3>Suplementos vs. snacks</h3>
+                <p>Existen productos para piel o snacks, pero nada que fusione ambos mundos de forma deliciosa.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-venus"></i>
+                <div class="pill">epidemia oculta</div>
+                <h3>Cándida & inflamación</h3>
+                <p>Millones de mujeres sufren desequilibrio vaginal y cutáneo por exceso de azúcar y falta de probióticos específicos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUCIÓN (sección 2) GLYCOGLOW 3 frentes -->
+    <section id="solucion" style="margin: 5rem 0; scroll-margin-top: 40px;">
+        <h2>Glycoglow · solución <span class="gold">triple acción</span></h2>
+        <div class="grid-3">
+            <div class="card" style="background: #fffbf5;">
+                <i class="fas fa-bolt" style="color: #b28b4e;"></i>
+                <h3>Salud metabólica</h3>
+                <p><strong>100% sugar free</strong> · Alulosa/Eritritol (IG 0). Cacao puro como prebiótico. Seguro para resistencia a insulina.</p>
+            </div>
+            <div class="card" style="background: #fffbf5;">
+                <i class="fas fa-spa"></i>
+                <h3>Salud de la piel</h3>
+                <p>Colágeno hidrolizado (I y III) + Ácido Hialurónico biodisponible. Hidratación y elasticidad profundas.</p>
+            </div>
+            <div class="card" style="background: #fffbf5;">
+                <i class="fas fa-flask"></i>
+                <h3>Salud íntima</h3>
+                <p>Probióticos L. rhamnosus & reuteri · Ácido caprílico · Canela de Ceilán. Restaura pH vaginal y combate Candida.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CIENCIA + INSUMOS (sección 3) -->
+    <section style="margin: 5rem 0;">
+        <h2>La ciencia <span class="gold">y los insumos</span></h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center;">
+            <div style="flex: 1 1 180px; text-align: center; background: rgba(255,255,240,0.6); padding: 1.8rem; border-radius: 30px;"><i class="fas fa-seedling" style="font-size: 2.5rem; color: #b28b4e;"></i><br><strong>Cacao orgánico</strong><br>polifenoles · prebiótico</div>
+            <div style="flex: 1 1 180px; text-align: center; background: rgba(255,255,240,0.6); padding: 1.8rem; border-radius: 30px;"><i class="fas fa-dragon"></i><br><strong>Edulcorantes premium</strong><br>Alulosa · Eritritol IG 0</div>
+            <div style="flex: 1 1 180px; text-align: center; background: rgba(255,255,240,0.6); padding: 1.8rem; border-radius: 30px;"><i class="fas fa-biohazard"></i><br><strong>Ácido caprílico</strong><br>perfora membrana Candida</div>
+            <div style="flex: 1 1 180px; text-align: center; background: rgba(255,255,240,0.6); padding: 1.8rem; border-radius: 30px;"><i class="fas fa-bacteria"></i><br><strong>Probióticos específicos</strong><br>Lactobacillus rhamnosus + reuteri</div>
+        </div>
+    </section>
+
+    <!-- DIFERENCIACIÓN (sección 4) tabla comparativa -->
+    <section id="diferenciacion" style="scroll-margin-top: 40px;">
+        <h2>Vs. competencia <span class="gold">· no hay comparación</span></h2>
+        <table class="table-compare">
+            <thead><tr><th></th><th>Chocolate fit común</th><th>Glycoglow (nuestra propuesta)</th></tr></thead>
+            <tbody>
+                <tr><td>Endulzante</td><td>Maltitol (gases, alto IG)</td><td><strong>Alulosa / Eritritol · IG 0</strong></td></tr>
+                <tr><td>Ingrediente clave</td><td>Proteína de suero / fibra</td><td><strong>Ácido Hialurónico + Colágeno + Probióticos</strong></td></tr>
+                <tr><td>Propósito principal</td><td>Saciedad / dieta</td><td><strong>Salud piel / equilibrio hormonal y vaginal</strong></td></tr>
+                <tr><td>Formato</td><td>Barra (snack)</td><td><strong>Polvo · suplemento funcional alta absorción</strong></td></tr>
+                <tr><td>Público objetivo</td><td>Atletas / público general</td><td><strong>Mujeres conscientes (skincare + bienestar interno)</strong></td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- PRODUCTO Y RITUAL (sección 5) -->
+    <section style="margin: 5rem 0;">
+        <h2>Ritual de uso <span class="gold">· mañana y noche</span></h2>
+        <div class="ritual-grid">
+            <div class="ritual-step">
+                <div class="step-number">1</div>
+                <i class="fas fa-sun" style="font-size: 2rem; color: #b28b4e;"></i>
+                <h3>Mañana (probiótico)</h3>
+                <p>En ayunas para colonización vaginal óptima. Mezclar con líquido <strong>tibio (no hirviendo)</strong>.</p>
+            </div>
+            <div class="ritual-step">
+                <div class="step-number">2</div>
+                <i class="fas fa-moon" style="font-size: 2rem; color: #b28b4e;"></i>
+                <h3>Noche (beauty)</h3>
+                <p>Antes de dormir potencia la regeneración de colágeno. Relaja y nutre.</p>
+            </div>
+            <div class="ritual-step">
+                <div class="step-number">✧</div>
+                <i class="fas fa-thermometer-half" style="font-size: 2rem; color: #b28b4e;"></i>
+                <h3>preparación clave</h3>
+                <p>Agua tibia (menos de 50°C) para preservar probióticos vivos y activos.</p>
+            </div>
+        </div>
+        <p style="text-align: center; font-style: italic; margin: 1rem 0;">Fase ataque (15 días): 2 veces/día · Mantenimiento: 1 vez/día</p>
+    </section>
+
+    <!-- HOJA DE RUTA (sección 6) PRIMER PASO -->
+    <section id="ruta" class="roadmap" style="scroll-margin-top: 40px;">
+        <h2 style="color: #3e2e23; margin-top: 0;">primer paso · validación técnica</h2>
+        <div class="steps">
+            <div class="step-item"><i class="fas fa-flask" style="color: #b28b4e; font-size: 1.8rem;"></i><br><strong>1. Prototipado sabor</strong><br>Equilibrar cacao + activos con tecnólogo alimentos.</div>
+            <div class="step-item"><i class="fas fa-weight-scale"></i><br><strong>2. Dosificación precisa</strong><br>mg de hialurónico / UFC probióticos por porción.</div>
+            <div class="step-item"><i class="fas fa-certificate"></i><br><strong>3. Análisis IG</strong><br>Certificar índice glucémico 0 (escudo marketing).</div>
+            <div class="step-item"><i class="fas fa-truck"></i><br><strong>4. Proveedores</strong><br>Cacao orgánico, colágeno biodisponible, probióticos.</div>
+        </div>
+        <p style="margin-top: 2rem; font-weight: 300; background: white; border-radius: 40px; padding: 0.8rem 1.5rem; display: inline-block;"><i class="fas fa-check-circle" style="color: #b28b4e;"></i> Concepto validado · buscamos socio para escalar fórmula</p>
+    </section>
+
+    <!-- CONCLUSIÓN INVERSIONISTA -->
+    <div class="conclusion">
+        <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+            <h2 style="color: #fae1c3; font-family: 'Playfair Display'; margin-bottom: 1.5rem;">Glycoglow no es solo un chocolate</h2>
+            <p style="font-size: 1.3rem; line-height: 1.5;">Es una solución integral para la mujer moderna: nutre su piel y su salud desde adentro, sin comprometer el sabor ni su condición metabólica. Creamos una nueva categoría en la intersección de <strong>nutricosmética, bienestar íntimo y snacks funcionales</strong>. Modelo escalable, producto único, mercado en explosión.</p>
+            <div style="margin-top: 2.5rem;">
+                <span class="badge" style="background: #6a5342; color: #f0dbb8;">oportunidad · ronda semilla</span>
+                <span class="badge" style="background: #6a5342; color: #f0dbb8; margin-left: 0.8rem;">proyección 40% CAGR</span>
+            </div>
+            <div style="margin-top: 2rem;">
+                <a href="#" class="btn-full" style="background: #b28b4e; border: none;">📄 solicitar pitch deck completo</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- pequeño footer -->
+<footer style="text-align: center; padding: 2rem; background: #fefaf5; color: #755e4a; border-top: 1px solid #eddcc9;">
+    <span>✨ Glycoglow — beauty food intelligence · 2025 ✨</span>
+</footer>
+
+<!-- JavaScript mínimo para interacción smooth y alerta demo -->
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+    // pequeño guiño: al hacer clic en "solicitar pitch deck" (demo)
+    document.querySelector('.btn-full[href="#"]')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Gracias por tu interés, inversionista. Pronto recibirás el memorándum confidencial.');
+    });
+</script>
+</body>
+</html>
